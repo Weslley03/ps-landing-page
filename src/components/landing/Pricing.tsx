@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Check, Minus } from 'lucide-react'
 import { COMPANY, whatsappLink } from '../../data/company'
-import { SIGNUP_URL, TRIAL_DAYS } from '../../data/content'
+import { TRIAL_DAYS } from '../../data/content'
+import { useSignupUrl } from '../../hooks/useSignupUrl'
 import { comparisonRows, formatPrice, freeMonths, isFree, isRecommended, planPitch, planTitle, type ApiPlan, type BillingCycle } from '../../data/plans'
 import { usePlans } from '../../hooks/usePlans'
 import { Section } from '../ui/Section'
@@ -22,6 +23,7 @@ function Price({ plan, cycle }: { plan: ApiPlan; cycle: BillingCycle }) {
 }
 
 function PlanCard({ plan, cycle }: { plan: ApiPlan; cycle: BillingCycle }) {
+  const signupUrl = useSignupUrl()
   const free = isFree(plan)
   const title = planTitle(plan)
   const message = `Olá! Quero assinar o plano ${title} ${cycle === 'yearly' ? 'anual' : 'mensal'} do ${COMPANY.product} para o meu grupo.`
@@ -39,7 +41,7 @@ function PlanCard({ plan, cycle }: { plan: ApiPlan; cycle: BillingCycle }) {
         Até <strong>{plan.playerLimit}</strong> jogadores
       </p>
       {free ? (
-        <a className={styles.cta} href={SIGNUP_URL}>
+        <a className={styles.cta} href={signupUrl}>
           Começar com {TRIAL_DAYS} dias de tudo
         </a>
       ) : (

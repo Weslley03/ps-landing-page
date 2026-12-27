@@ -27,7 +27,7 @@ const sections: LegalSection[] = [
         </li>
         <li>
           <strong>Dados técnicos:</strong> informações de acesso necessárias à autenticação, segurança e funcionamento do serviço. Ao criar um grupo, guardamos um código derivado
-          do endereço de internet (IP), só para limitar abuso.
+          do endereço de internet (IP), só para limitar abuso, e o anúncio ou link por onde você chegou, para saber quais funcionam.
         </li>
       </ul>
     ),

@@ -1,10 +1,12 @@
 import { ArrowRight, ExternalLink } from 'lucide-react'
-import { SIGNUP_URL, TRIAL_DAYS } from '../../data/content'
+import { TRIAL_DAYS } from '../../data/content'
+import { useSignupUrl } from '../../hooks/useSignupUrl'
 import { PLATFORM_DEMO_URL } from '../../data/demo'
 import { PhoneScreen } from '../ui/PhoneScreen'
 import styles from './Hero.module.css'
 
 export function Hero() {
+  const signupUrl = useSignupUrl()
   return (
     <section className={styles.hero} id='topo'>
       <div className={styles.inner}>
@@ -17,7 +19,7 @@ export function Hero() {
           </p>
 
           <div className={styles.actions}>
-            <a className={styles.primary} href={SIGNUP_URL}>
+            <a className={styles.primary} href={signupUrl}>
               Testar {TRIAL_DAYS} dias grátis <ArrowRight size={16} />
             </a>
             {PLATFORM_DEMO_URL && (

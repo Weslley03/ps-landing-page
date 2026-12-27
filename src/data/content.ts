@@ -5,7 +5,7 @@ export const NAV_LINKS = [
   { label: 'Dúvidas', href: '#duvidas' },
 ]
 
-export const TRIAL_DAYS = 30
+export const TRIAL_DAYS = 16
 
 /** O gestor cria o grupo sozinho no app e o teste já começa. */
 export const SIGNUP_URL = 'https://player-statistics.online/criar-grupo'

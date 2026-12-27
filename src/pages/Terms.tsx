@@ -56,7 +56,7 @@ const sections: LegalSection[] = [
         </p>
         <ul>
           <li>
-            <strong>Teste:</strong> todo grupo novo tem 30 dias do plano Elite, sem pagamento. Ao final, sem assinatura, o grupo passa para o plano gratuito.
+            <strong>Teste:</strong> todo grupo novo tem 16 dias do plano Elite, sem pagamento. Ao final, sem assinatura, o grupo passa para o plano gratuito.
           </li>
           <li>
             <strong>Pagamento:</strong> via Pix, por mês ou por ano. Não há cobrança automática: cada renovação depende de um novo pagamento.

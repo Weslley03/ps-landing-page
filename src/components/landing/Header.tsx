@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ExternalLink, Menu, X } from 'lucide-react'
-import { NAV_LINKS } from '../../data/mock'
+import { NAV_LINKS } from '../../data/content'
 import { PLATFORM_DEMO_URL } from '../../data/demo'
 import { Wordmark } from '../ui/Wordmark'
 import styles from './Header.module.css'
@@ -34,12 +34,12 @@ export function Header() {
 
         <div className={styles.actions}>
           {PLATFORM_DEMO_URL && (
-            <a className={styles.demo} href={PLATFORM_DEMO_URL} target='_blank' rel='noopener noreferrer'>
-              Acessar plataforma <ExternalLink size={14} />
+            <a className={styles.demo} href={PLATFORM_DEMO_URL} target='_blank' rel='noopener noreferrer nofollow'>
+              Ver o app <ExternalLink size={14} />
             </a>
           )}
           <a className={styles.cta} href='/#planos'>
-            Criar meu grupo
+            Testar grátis
           </a>
           <button type='button' className={styles.toggle} aria-expanded={open} aria-label={open ? 'Fechar menu' : 'Abrir menu'} onClick={() => setOpen((v) => !v)}>
             {open ? <X size={20} /> : <Menu size={20} />}
@@ -55,12 +55,12 @@ export function Header() {
             </a>
           ))}
           {PLATFORM_DEMO_URL && (
-            <a className={styles.mobileDemo} href={PLATFORM_DEMO_URL} target='_blank' rel='noopener noreferrer' onClick={() => setOpen(false)}>
-              Acessar plataforma <ExternalLink size={15} />
+            <a className={styles.mobileDemo} href={PLATFORM_DEMO_URL} target='_blank' rel='noopener noreferrer nofollow' onClick={() => setOpen(false)}>
+              Ver o app <ExternalLink size={15} />
             </a>
           )}
           <a className={styles.mobileCta} href='/#planos' onClick={() => setOpen(false)}>
-            Criar meu grupo
+            Testar grátis
           </a>
         </nav>
       )}

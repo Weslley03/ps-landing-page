@@ -7,17 +7,17 @@ const STEPS = [
   {
     icon: UsersRound,
     title: 'Crie seu grupo',
-    text: 'Monte a pelada, convide a galera e defina a diretoria. Cada grupo é um mundo à parte.',
+    text: 'Cadastre os jogadores pelo nome e telefone e escolha quem administra com você.',
   },
   {
     icon: ClipboardList,
     title: 'Registre as partidas',
-    text: 'Placar, gols, assistências e escalação. Cada jogo alimenta os números da rapaziada.',
+    text: 'Times, placar, gols e assistências, durante o jogo ou depois dele.',
   },
   {
     icon: Trophy,
-    title: 'Acompanhe e dispute',
-    text: 'Ranking, overall, prêmios e resenha por IA. A competição ganha vida entre uma partida e outra.',
+    title: 'Deixe a galera disputar',
+    text: 'Tabela, overall, copa e fantasy se atualizam sozinhos com cada partida.',
   },
 ]
 
@@ -25,11 +25,11 @@ const STEPS = [
 export function HowItWorks() {
   return (
     <Section id='como-funciona'>
-      <SectionHeader eyebrow='Como funciona' title='Da resenha do zap ao ranking em 3 passos' subtitle='Sem complicação. Em minutos a pelada já tem cara de campeonato.' />
+      <SectionHeader title='Você registra o jogo. O resto é com o app.' />
       <ol className={styles.steps}>
         {STEPS.map((step, i) => (
           <li key={step.title} className={styles.step}>
-            <span className={styles.num}>{String(i + 1).padStart(2, '0')}</span>
+            <span className={styles.num}>{i + 1}</span>
             <span className={styles.icon}>
               <step.icon size={20} />
             </span>

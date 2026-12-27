@@ -2,8 +2,8 @@ import type { IncomingMessage, ServerResponse } from 'http'
 
 // Serverless function da Vercel: o arquivo `api/plans.ts` vira o endpoint `/api/plans`.
 // Auto-contido de propósito — não importa nada de fora de `api/` para não depender do
-// bundling de arquivos externos da Vercel. A lógica é a mesma do BFF em
-// `server/plansHandler.ts` (Express/Vite); se mudar uma, espelhe na outra.
+// bundling de arquivos externos da Vercel. O Express (`server/index.ts`) e o Vite em dev
+// importam este mesmo handler.
 // As envs API_BASE_URL/LANDING_API_TOKEN são lidas do ambiente da Vercel (dashboard),
 // nunca do bundle do browser.
 export default async function handler(_req: IncomingMessage, res: ServerResponse): Promise<void> {

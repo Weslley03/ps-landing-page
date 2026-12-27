@@ -1,7 +1,7 @@
 import { LegalPage, type LegalSection } from '../components/legal/LegalPage'
-import { COMPANY } from '../data/company'
+import { COMPANY, whatsappLink } from '../data/company'
 
-const UPDATED_AT = '22 de junho de 2026'
+const UPDATED_AT = '27 de dezembro de 2026'
 
 const sections: LegalSection[] = [
   {
@@ -65,7 +65,10 @@ const sections: LegalSection[] = [
             <strong>Twilio:</strong> envio de mensagens via WhatsApp;
           </li>
           <li>
-            <strong>Amazon Web Services (AWS):</strong> hospedagem e armazenamento de arquivos;
+            <strong>Amazon Web Services (AWS):</strong> armazenamento de imagens;
+          </li>
+          <li>
+            <strong>Railway e Vercel:</strong> hospedagem dos sistemas e do banco de dados;
           </li>
           <li>
             <strong>OpenRouter:</strong> processamento dos conteúdos gerados por inteligência artificial;
@@ -125,7 +128,11 @@ const sections: LegalSection[] = [
     body: (
       <p>
         Para exercer seus direitos ou esclarecer dúvidas sobre esta Política, entre em contato com {COMPANY.legalName} (CNPJ {COMPANY.cnpj}), responsável pelo tratamento dos seus
-        dados na Plataforma {COMPANY.product}.
+        dados na Plataforma {COMPANY.product}, pelo{' '}
+        <a href={whatsappLink('Olá! Tenho uma dúvida sobre os meus dados no player·statistics.')} target='_blank' rel='noopener noreferrer'>
+          <strong>WhatsApp de atendimento</strong>
+        </a>
+        .
       </p>
     ),
   },

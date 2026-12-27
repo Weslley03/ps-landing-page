@@ -1,7 +1,7 @@
 import express from 'express'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
-import { plansHandler } from './plansHandler'
+import plansHandler from '../api/plans'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const distDir = join(__dirname, '..', 'dist')
@@ -13,11 +13,13 @@ app.get('/api/plans', (req, res) => {
   void plansHandler(req, res)
 })
 
-app.use(express.static(distDir))
+app.use(express.static(distDir, { redirect: false }))
 
-// Fallback SPA: qualquer rota não-/api devolve o index.html (react-router cuida do resto).
-app.get(/^\/(?!api\/).*/, (_req, res) => {
-  res.sendFile(join(distDir, 'index.html'))
+// Páginas geradas no build; qualquer outra rota não-/api devolve o index.html.
+const PAGES = ['/termos', '/privacidade']
+app.get(/^\/(?!api\/).*/, (req, res) => {
+  const page = PAGES.find((path) => req.path.replace(/\/$/, '') === path)
+  res.sendFile(join(distDir, page ?? '', 'index.html'))
 })
 
 const port = Number(process.env.PORT ?? 4173)

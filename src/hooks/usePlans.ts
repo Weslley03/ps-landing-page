@@ -1,18 +1,19 @@
-import { useEffect, useState } from 'react'
-import { fetchPlans, type DisplayPlan } from '../data/plans'
+import { useContext, useEffect, useState } from 'react'
+import { InitialPlansContext } from '../data/initialPlans'
+import { fetchPlans, type ApiPlan } from '../data/plans'
 
 interface UsePlansState {
-  plans: DisplayPlan[]
+  plans: ApiPlan[]
   loading: boolean
   error: boolean
   reload: () => void
 }
 
-/** Carrega os planos do BFF, com estados de loading/erro e retry. */
+/** Começa com os planos gravados no HTML e troca pelos atuais; se a troca falhar, mantém os gravados. */
 export function usePlans(): UsePlansState {
-  const [plans, setPlans] = useState<DisplayPlan[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(false)
+  const initial = useContext(InitialPlansContext)
+  const [plans, setPlans] = useState<ApiPlan[]>(initial)
+  const [failed, setFailed] = useState(false)
   const [reloadKey, setReloadKey] = useState(0)
 
   useEffect(() => {
@@ -22,10 +23,7 @@ export function usePlans(): UsePlansState {
         if (active) setPlans(data)
       })
       .catch(() => {
-        if (active) setError(true)
-      })
-      .finally(() => {
-        if (active) setLoading(false)
+        if (active) setFailed(true)
       })
     return () => {
       active = false
@@ -33,10 +31,10 @@ export function usePlans(): UsePlansState {
   }, [reloadKey])
 
   const reload = () => {
-    setLoading(true)
-    setError(false)
-    setReloadKey((k) => k + 1)
+    setFailed(false)
+    setReloadKey((key) => key + 1)
   }
 
-  return { plans, loading, error, reload }
+  const empty = plans.length === 0
+  return { plans, loading: empty && !failed, error: empty && failed, reload }
 }

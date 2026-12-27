@@ -1,32 +1,114 @@
-import { Check, Sparkles, Users, CalendarRange } from 'lucide-react'
-import { PLAN_INCLUDED } from '../../data/mock'
+import { useState } from 'react'
+import { Check, Minus } from 'lucide-react'
 import { COMPANY, whatsappLink } from '../../data/company'
+import { TRIAL_DAYS, TRIAL_MESSAGE } from '../../data/content'
+import { comparisonRows, formatPrice, freeMonths, isFree, isRecommended, planPitch, planTitle, type ApiPlan, type BillingCycle } from '../../data/plans'
 import { usePlans } from '../../hooks/usePlans'
 import { Section } from '../ui/Section'
 import { SectionHeader } from '../ui/SectionHeader'
 import styles from './Pricing.module.css'
 
-/** Planos: 3 cards vindos da API. Tudo é igual em todos; o diferencial é jogadores e partidas. */
+const ALWAYS_INCLUDED = ['Partidas ilimitadas', 'Ranking, artilharia e garçons', 'Overall e perfil de jogador', 'Votação de MVP', 'Temporadas e premiação']
+
+function Price({ plan, cycle }: { plan: ApiPlan; cycle: BillingCycle }) {
+  if (isFree(plan)) return <span className={styles.priceValue}>R$ 0</span>
+  const yearly = cycle === 'yearly' && plan.yearlyPriceCents !== null
+  return (
+    <>
+      <span className={styles.priceValue}>{formatPrice(yearly ? plan.yearlyPriceCents! : plan.priceCents)}</span>
+      <span className={styles.priceNote}>{yearly ? 'por ano' : 'por mês'}</span>
+    </>
+  )
+}
+
+function PlanCard({ plan, cycle }: { plan: ApiPlan; cycle: BillingCycle }) {
+  const free = isFree(plan)
+  const title = planTitle(plan)
+  const message = free ? TRIAL_MESSAGE : `Olá! Quero assinar o plano ${title} ${cycle === 'yearly' ? 'anual' : 'mensal'} do ${COMPANY.product} para o meu grupo.`
+  return (
+    <article className={styles.card} data-recommended={isRecommended(plan)}>
+      <div className={styles.head}>
+        <h3 className={styles.name}>{title}</h3>
+        {isRecommended(plan) && <span className={styles.ribbon}>Recomendado</span>}
+      </div>
+      <p className={styles.audience}>{planPitch(plan)}</p>
+      <div className={styles.price}>
+        <Price plan={plan} cycle={cycle} />
+      </div>
+      <p className={styles.limit}>
+        Até <strong>{plan.playerLimit}</strong> jogadores
+      </p>
+      <a className={styles.cta} href={whatsappLink(message)} target='_blank' rel='noopener noreferrer' data-primary={isRecommended(plan)}>
+        {free ? `Começar com ${TRIAL_DAYS} dias de tudo` : `Assinar o ${title}`}
+      </a>
+    </article>
+  )
+}
+
+function Comparison({ plans }: { plans: ApiPlan[] }) {
+  const rows = comparisonRows(plans)
+  if (rows.length === 0) return null
+  return (
+    <table className={styles.table}>
+      <caption>O que cada plano inclui</caption>
+      <thead>
+        <tr>
+          <th scope='col'>Recurso</th>
+          {plans.map((plan) => (
+            <th key={plan.id} scope='col'>
+              {planTitle(plan)}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.key}>
+            <th scope='row'>{row.label}</th>
+            {row.inPlan.map((included, i) => (
+              <td key={plans[i].id}>
+                {included ? <Check size={16} role='img' aria-label='incluído' /> : <Minus size={16} role='img' aria-label='não incluído' className={styles.no} />}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
 export function Pricing() {
   const { plans, loading, error, reload } = usePlans()
+  const [cycle, setCycle] = useState<BillingCycle>('monthly')
+  const saved = freeMonths(plans)
 
   return (
     <Section id='planos'>
       <SectionHeader
-        eyebrow='Planos'
-        title='Escolha o tamanho da sua disputa'
-        subtitle='Todo recurso premium - IA, Squad League, múltiplos grupos, card compartilhável e suporte prioritário - vem em qualquer plano. O diferencial é só quantos jogadores e quantas partidas você quer.'
+        title='Um preço por grupo, não por jogador'
+        subtitle={`Todo grupo novo começa com ${TRIAL_DAYS} dias do Elite, sem pagar. Depois você escolhe um plano ou continua no Grátis.`}
       />
+
+      {plans.some((plan) => plan.yearlyPriceCents) && (
+        <div className={styles.cycle} role='group' aria-label='Forma de pagamento'>
+          <button type='button' aria-pressed={cycle === 'monthly'} onClick={() => setCycle('monthly')}>
+            Mensal
+          </button>
+          <button type='button' aria-pressed={cycle === 'yearly'} onClick={() => setCycle('yearly')}>
+            Anual{saved > 0 && `, com ${saved} ${saved === 1 ? 'mês' : 'meses'} grátis`}
+          </button>
+        </div>
+      )}
 
       {loading && (
         <div className={styles.grid} aria-hidden='true'>
           {[0, 1, 2].map((i) => (
-            <article key={i} className={`${styles.card} ${styles.skeleton}`} />
+            <div key={i} className={`${styles.card} ${styles.skeleton}`} />
           ))}
         </div>
       )}
 
-      {!loading && error && (
+      {error && (
         <div className={styles.error} role='alert'>
           <span>Não foi possível carregar os planos agora.</span>
           <button type='button' className={styles.retry} onClick={reload}>
@@ -35,66 +117,19 @@ export function Pricing() {
         </div>
       )}
 
-      {!loading && !error && (
-        <div className={styles.grid}>
-          {plans.map((plan) => (
-            <article key={plan.id} className={styles.card} data-recommended={plan.recommended}>
-              {plan.recommended && (
-                <span className={styles.ribbon}>
-                  <Sparkles size={12} /> Recomendado
-                </span>
-              )}
-              <div className={styles.head}>
-                <h3 className={styles.name}>{plan.name}</h3>
-                <p className={styles.audience}>{plan.audience}</p>
-              </div>
-
-              <div className={styles.price}>
-                <span className={styles.priceValue}>{plan.price}</span>
-                {plan.priceNote && <span className={styles.priceNote}>{plan.priceNote}</span>}
-              </div>
-
-              <ul className={styles.limits}>
-                <li className={styles.limit}>
-                  <Users size={16} />
-                  <span>
-                    <strong>{plan.players}</strong> jogadores
-                  </span>
-                </li>
-                <li className={styles.limit}>
-                  <CalendarRange size={16} />
-                  <span>
-                    <strong>{plan.matches}</strong>
-                  </span>
-                </li>
-              </ul>
-
-              <a
-                className={styles.cta}
-                href={whatsappLink(`Olá! Quero assinar o plano ${plan.name} do ${COMPANY.product} e criar meu grupo.`)}
-                target='_blank'
-                rel='noopener noreferrer'
-                data-primary={plan.recommended}
-              >
-                Criar meu grupo
-              </a>
-            </article>
-          ))}
-        </div>
+      {plans.length > 0 && (
+        <>
+          <div className={styles.grid}>
+            {plans.map((plan) => (
+              <PlanCard key={plan.id} plan={plan} cycle={cycle} />
+            ))}
+          </div>
+          <p className={styles.always}>
+            <strong>Em todos os planos:</strong> {ALWAYS_INCLUDED.join(' · ')}
+          </p>
+          <Comparison plans={plans} />
+        </>
       )}
-
-      <div className={styles.included}>
-        <span className={styles.includedTitle}>Em todos os planos, sem exceção</span>
-        <ul className={styles.includedList}>
-          {PLAN_INCLUDED.map((feature) => (
-            <li key={feature}>
-              <Check size={15} /> {feature}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <p className={styles.note}>Assine recorrente ou pague mês a mês via Pix. Cancele quando quiser.</p>
     </Section>
   )
 }

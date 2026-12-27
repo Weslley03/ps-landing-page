@@ -1,56 +1,63 @@
 /*
- * Planos vêm da API (via BFF em /api/plans). Este módulo define o contrato cru da
- * API e o mapeamento para o shape de exibição. Toda lógica de copy (preço formatado,
- * "ilimitadas", "Recomendado") é presentation e mora aqui.
+ * Os planos vêm da API (pelo servidor do site, em /api/plans). Preço, limites e o que
+ * cada plano inclui são do banco; só a frase de apresentação mora aqui.
  */
 
-/** Shape devolvido pelo BFF (/api/plans), espelhando PlanResponseDto da API. */
+export interface PlanFeature {
+  key: string
+  label: string
+}
+
+/** Espelha PlanResponseDto da API. */
 export interface ApiPlan {
   id: number
   name: string
   description: string | null
   playerLimit: number
-  matchLimit: number
   priceCents: number
+  yearlyPriceCents: number | null
+  /** ausente em versões antigas da API: a tabela comparativa some */
+  features?: PlanFeature[]
 }
 
-/** Shape consumido pela seção de Planos. */
-export interface DisplayPlan {
-  id: string
-  name: string
-  audience: string
-  players: string
-  matches: string
-  price: string
-  priceNote?: string
-  recommended?: boolean
+export type BillingCycle = 'monthly' | 'yearly'
+
+const FREE = 'free'
+const RECOMMENDED = 'pro'
+
+const PITCH: Record<string, string> = {
+  free: 'Para registrar os jogos e ter a tabela do grupo.',
+  pro: 'Para o grupo que quer disputa a semana toda.',
+  elite: 'Para grupos grandes e com a imprensa por IA.',
 }
 
-/** Nome do plano destacado como "Recomendado" (comparação case-insensitive). */
-const RECOMMENDED_PLAN_NAME = 'pro'
+/** Não anunciar o que o app ainda não entrega: o WhatsApp para jogadores depende do PRD 4. */
+const NOT_ADVERTISED = ['whatsapp_players']
 
-/** Acima disso, tratamos o limite de partidas como "ilimitado" (copy de marketing). */
-const UNLIMITED_MATCHES_THRESHOLD = 999
+export const isFree = (plan: ApiPlan): boolean => plan.name.toLowerCase() === FREE
+export const isRecommended = (plan: ApiPlan): boolean => plan.name.toLowerCase() === RECOMMENDED
+export const planTitle = (plan: ApiPlan): string => (isFree(plan) ? 'Grátis' : plan.name.charAt(0).toUpperCase() + plan.name.slice(1))
+export const planPitch = (plan: ApiPlan): string => PITCH[plan.name.toLowerCase()] ?? plan.description ?? ''
 
-const formatPrice = (priceCents: number): string =>
-  priceCents === 0 ? 'Grátis' : `R$ ${(priceCents / 100).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`
+export const formatPrice = (cents: number): string => `R$ ${(cents / 100).toLocaleString('pt-BR', { minimumFractionDigits: cents % 100 === 0 ? 0 : 2, maximumFractionDigits: 2 })}`
 
-const formatMatches = (matchLimit: number): string => (matchLimit >= UNLIMITED_MATCHES_THRESHOLD ? 'partidas ilimitadas' : `${matchLimit} partidas`)
+/** Quantos meses o plano anual economiza, arredondado para baixo. */
+export function freeMonths(plans: ApiPlan[]): number {
+  const months = plans.flatMap((plan) => (plan.yearlyPriceCents && plan.priceCents ? [Math.floor((plan.priceCents * 12 - plan.yearlyPriceCents) / plan.priceCents + 0.001)] : []))
+  return months.length ? Math.max(0, Math.min(...months)) : 0
+}
 
-export const mapPlan = (api: ApiPlan): DisplayPlan => ({
-  id: String(api.id),
-  name: api.name,
-  audience: api.description ?? '',
-  players: `até ${api.playerLimit}`,
-  matches: formatMatches(api.matchLimit),
-  price: formatPrice(api.priceCents),
-  priceNote: api.priceCents > 0 ? '/mês' : undefined,
-  recommended: api.name.toLowerCase() === RECOMMENDED_PLAN_NAME,
-})
+/** Uma linha por recurso; o que está em mais planos vem primeiro. */
+export function comparisonRows(plans: ApiPlan[]): Array<PlanFeature & { inPlan: boolean[] }> {
+  const labels = new Map(plans.flatMap((plan) => (plan.features ?? []).map((feature) => [feature.key, feature.label] as const)))
+  return [...labels]
+    .filter(([key]) => !NOT_ADVERTISED.includes(key))
+    .map(([key, label]) => ({ key, label, inPlan: plans.map((plan) => !!plan.features?.some((feature) => feature.key === key)) }))
+    .sort((a, b) => b.inPlan.filter(Boolean).length - a.inPlan.filter(Boolean).length || a.label.localeCompare(b.label, 'pt-BR'))
+}
 
-export async function fetchPlans(): Promise<DisplayPlan[]> {
+export async function fetchPlans(): Promise<ApiPlan[]> {
   const res = await fetch('/api/plans')
   if (!res.ok) throw new Error(`Falha ao carregar planos (${res.status})`)
-  const data = (await res.json()) as ApiPlan[]
-  return data.map(mapPlan)
+  return (await res.json()) as ApiPlan[]
 }

@@ -1,10 +1,10 @@
 .hero {
-  padding: clamp(120px, 16vw, 180px) var(--pad) clamp(56px, 9vw, 96px);
+  padding: clamp(104px, 12vw, 140px) var(--pad) clamp(56px, 9vw, 96px);
 }
 
 .inner {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
   gap: clamp(32px, 6vw, 72px);
   max-width: var(--shell);
@@ -17,31 +17,11 @@
   gap: 22px;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  align-self: flex-start;
-  border-radius: var(--r-pill);
-  border: 1px solid var(--border-weak);
-  background: var(--surface);
-  padding: 6px 14px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
 .headline {
   font-size: clamp(36px, 6vw, 60px);
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.06;
   letter-spacing: -0.025em;
-}
-
-.accent {
-  color: var(--text);
-  text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.25);
-  text-underline-offset: 6px;
 }
 
 .sub {
@@ -92,82 +72,39 @@
   background: var(--hover);
 }
 
-.demo {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: var(--r-pill);
-  padding: 13px 24px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-  border: 1px solid var(--accent, var(--border-strong));
-  background: transparent;
-  transition:
-    transform 0.15s ease,
-    background 0.15s ease,
-    border-color 0.15s ease;
-}
-
-.demo:hover {
-  transform: translateY(-2px);
-  background: var(--hover);
-}
-
-.proof {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 28px;
-  margin: 8px 0 0;
-  padding-top: 22px;
-  border-top: 1px solid var(--divider);
-}
-
-.proofItem {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.proofValue {
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.proofLabel {
-  margin: 0;
-  font-size: 12px;
+.note {
+  font-size: 14px;
   color: var(--muted-2);
 }
 
 .visual {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  justify-content: center;
 }
 
-.glow {
+.front {
+  position: relative;
+  width: min(62%, 270px);
+  margin-left: 34%;
+}
+
+.back {
   position: absolute;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 215, 0, 0.16), transparent 65%);
-  filter: blur(10px);
-  pointer-events: none;
+  top: 48px;
+  left: 0;
+  width: min(56%, 240px);
+  opacity: 0.6;
 }
 
 @media (max-width: 900px) {
   .inner {
     grid-template-columns: 1fr;
   }
-  .visual {
-    order: -1;
-  }
-}
 
-@media (max-width: 480px) {
-  .proof {
-    gap: 20px;
+  .visual {
+    max-width: 440px;
+    margin-inline: auto;
+    width: 100%;
   }
 }

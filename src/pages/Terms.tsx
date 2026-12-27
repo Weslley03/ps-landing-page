@@ -1,7 +1,7 @@
 import { LegalPage, type LegalSection } from '../components/legal/LegalPage'
 import { COMPANY } from '../data/company'
 
-const UPDATED_AT = '22 de junho de 2026'
+const UPDATED_AT = '27 de dezembro de 2026'
 
 const sections: LegalSection[] = [
   {
@@ -23,8 +23,8 @@ const sections: LegalSection[] = [
     body: (
       <p>
         A Plataforma oferece organização de estatísticas de futebol amador (fut7/pelada) por grupo, incluindo overall e tiers de jogadores, rankings, artilheiros, dream team,
-        premiações de temporada, ligas de fantasy e conteúdos editoriais gerados por inteligência artificial. Os recursos disponíveis podem variar conforme o plano contratado e
-        podem ser alterados, suspensos ou descontinuados a qualquer momento, mediante aviso quando aplicável.
+        premiações de temporada, copa, fantasy, palpites, minigames e conteúdos editoriais gerados por inteligência artificial. Os recursos disponíveis podem variar conforme o
+        plano contratado e podem ser alterados, suspensos ou descontinuados a qualquer momento, mediante aviso quando aplicável.
       </p>
     ),
   },
@@ -51,17 +51,41 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          A Plataforma oferece um plano gratuito e planos pagos com diferentes limites de jogadores e de partidas. Os valores e limites vigentes são exibidos na página de planos e
-          podem ser atualizados periodicamente.
+          A assinatura é do grupo. Há um plano gratuito e planos pagos, que diferem no limite de jogadores e nos recursos incluídos. Os valores, limites e recursos vigentes são
+          exibidos na página de planos. Mudanças de preço não alteram períodos já pagos.
         </p>
         <ul>
-          <li>Os pagamentos podem ser realizados de forma recorrente ou mês a mês, via Pix.</li>
-          <li>A assinatura é renovada automaticamente conforme a modalidade escolhida, até que seja cancelada.</li>
           <li>
-            O cancelamento pode ser solicitado a qualquer momento e interrompe as renovações futuras, sem reembolso de períodos já pagos, salvo disposição legal em contrário.
+            <strong>Teste:</strong> todo grupo novo tem 30 dias do plano Elite, sem pagamento. Ao final, sem assinatura, o grupo passa para o plano gratuito.
+          </li>
+          <li>
+            <strong>Pagamento:</strong> via Pix, por mês ou por ano. Não há cobrança automática: cada renovação depende de um novo pagamento.
+          </li>
+          <li>
+            <strong>Vencimento:</strong> após a data de vencimento, os recursos continuam disponíveis por 5 dias. Depois disso, o grupo passa para o plano gratuito e os dados são
+            mantidos.
+          </li>
+          <li>
+            <strong>Limite de jogadores:</strong> um grupo acima do limite do plano mantém todos os jogadores, mas não pode adicionar novos.
+          </li>
+          <li>
+            <strong>Arrependimento:</strong> você pode desistir em até 7 dias da contratação e receber de volta o valor pago, conforme o art. 49 do Código de Defesa do Consumidor.
+          </li>
+          <li>
+            <strong>Cancelamento:</strong> basta não renovar. Passado o prazo de arrependimento, não há reembolso de períodos já pagos, salvo disposição legal em contrário.
           </li>
         </ul>
       </>
+    ),
+  },
+  {
+    id: 'moedas',
+    heading: 'Moedas Virtuais',
+    body: (
+      <p>
+        As moedas usadas no Squad League, nos palpites, nos minigames e na loja do app são fictícias e servem apenas para entretenimento. Elas não têm valor monetário, não podem
+        ser compradas nem vendidas e não dão direito a prêmio em dinheiro.
+      </p>
     ),
   },
   {

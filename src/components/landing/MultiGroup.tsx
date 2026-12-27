@@ -6,17 +6,17 @@ const POINTS = [
   {
     icon: Boxes,
     title: 'Cada grupo é independente',
-    text: 'Jogadores, temporadas e ranking próprios. Sua pelada de sábado não se mistura com o rachão diário da firma.',
+    text: 'Jogadores, temporadas e ranking próprios. A pelada de sábado não se mistura com a da firma.',
   },
   {
     icon: ShieldCheck,
     title: 'Papéis de administração',
-    text: 'A diretoria controla quem registra partidas, edita stats e encerra a temporada.',
+    text: 'Você escolhe quem pode registrar partidas, abrir a copa e encerrar a temporada.',
   },
   {
     icon: UserPlus,
-    title: 'Convites pra galera',
-    text: 'Chame jogador novo por link. Ele entra, vê o próprio overall e já quer aparecer no próximo jogo.',
+    title: 'Um perfil por jogador',
+    text: 'Quem joga em duas peladas usa a mesma conta, com números separados em cada uma.',
   },
 ]
 
@@ -26,9 +26,8 @@ export function MultiGroup() {
     <Section panel>
       <div className={styles.inner}>
         <div className={styles.intro}>
-          <span className={styles.eyebrow}>Multi-grupo</span>
-          <h2 className={styles.title}>Organiza mais de uma pelada? Cada uma com a sua disputa.</h2>
-          <p className={styles.text}>Ideal pra quem toca o rachão de sábado, a pelada da firma e o fut7 dos amigos - tudo no mesmo lugar, sem bagunçar os números.</p>
+          <h2 className={styles.title}>Organiza mais de uma pelada?</h2>
+          <p className={styles.text}>Cada uma tem o próprio grupo e a própria assinatura, e você entra em todas com a mesma conta.</p>
         </div>
         <ul className={styles.points}>
           {POINTS.map((point) => (

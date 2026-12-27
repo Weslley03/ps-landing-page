@@ -1,0 +1,13 @@
+.phone {
+  width: 100%;
+  max-width: 300px;
+  overflow: hidden;
+  border-radius: 32px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.phone img {
+  width: 100%;
+  height: auto;
+}

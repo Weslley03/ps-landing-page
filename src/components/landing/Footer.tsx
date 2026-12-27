@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Wordmark } from '../ui/Wordmark'
-import { NAV_LINKS } from '../../data/mock'
+import { NAV_LINKS } from '../../data/content'
 import { COMPANY } from '../../data/company'
 import styles from './Footer.module.css'
 

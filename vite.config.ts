@@ -1,6 +1,6 @@
 import { defineConfig, loadEnv, type PluginOption } from 'vite'
 import react from '@vitejs/plugin-react'
-import { plansHandler } from './server/plansHandler'
+import plansHandler from './api/plans'
 
 // Em dev, monta o MESMO handler do BFF no middleware do Vite, para que `npm run dev`
 // sozinho sirva front + /api/plans. As envs (API_BASE_URL, LANDING_API_TOKEN) ficam

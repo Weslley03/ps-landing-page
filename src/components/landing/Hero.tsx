@@ -1,6 +1,5 @@
 import { ArrowRight, ExternalLink } from 'lucide-react'
-import { whatsappLink } from '../../data/company'
-import { TRIAL_DAYS, TRIAL_MESSAGE } from '../../data/content'
+import { SIGNUP_URL, TRIAL_DAYS } from '../../data/content'
 import { PLATFORM_DEMO_URL } from '../../data/demo'
 import { PhoneScreen } from '../ui/PhoneScreen'
 import styles from './Hero.module.css'
@@ -18,7 +17,7 @@ export function Hero() {
           </p>
 
           <div className={styles.actions}>
-            <a className={styles.primary} href={whatsappLink(TRIAL_MESSAGE)} target='_blank' rel='noopener noreferrer'>
+            <a className={styles.primary} href={SIGNUP_URL}>
               Testar {TRIAL_DAYS} dias grátis <ArrowRight size={16} />
             </a>
             {PLATFORM_DEMO_URL && (
@@ -28,7 +27,7 @@ export function Hero() {
             )}
           </div>
 
-          <p className={styles.note}>Sem cartão. O teste começa pelo WhatsApp, com todos os recursos ligados.</p>
+          <p className={styles.note}>Sem cartão. Você cria o grupo agora e usa todos os recursos.</p>
         </div>
 
         <div className={styles.visual}>

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Check, Minus } from 'lucide-react'
 import { COMPANY, whatsappLink } from '../../data/company'
-import { TRIAL_DAYS, TRIAL_MESSAGE } from '../../data/content'
+import { SIGNUP_URL, TRIAL_DAYS } from '../../data/content'
 import { comparisonRows, formatPrice, freeMonths, isFree, isRecommended, planPitch, planTitle, type ApiPlan, type BillingCycle } from '../../data/plans'
 import { usePlans } from '../../hooks/usePlans'
 import { Section } from '../ui/Section'
@@ -24,7 +24,7 @@ function Price({ plan, cycle }: { plan: ApiPlan; cycle: BillingCycle }) {
 function PlanCard({ plan, cycle }: { plan: ApiPlan; cycle: BillingCycle }) {
   const free = isFree(plan)
   const title = planTitle(plan)
-  const message = free ? TRIAL_MESSAGE : `Olá! Quero assinar o plano ${title} ${cycle === 'yearly' ? 'anual' : 'mensal'} do ${COMPANY.product} para o meu grupo.`
+  const message = `Olá! Quero assinar o plano ${title} ${cycle === 'yearly' ? 'anual' : 'mensal'} do ${COMPANY.product} para o meu grupo.`
   return (
     <article className={styles.card} data-recommended={isRecommended(plan)}>
       <div className={styles.head}>
@@ -38,9 +38,15 @@ function PlanCard({ plan, cycle }: { plan: ApiPlan; cycle: BillingCycle }) {
       <p className={styles.limit}>
         Até <strong>{plan.playerLimit}</strong> jogadores
       </p>
-      <a className={styles.cta} href={whatsappLink(message)} target='_blank' rel='noopener noreferrer' data-primary={isRecommended(plan)}>
-        {free ? `Começar com ${TRIAL_DAYS} dias de tudo` : `Assinar o ${title}`}
-      </a>
+      {free ? (
+        <a className={styles.cta} href={SIGNUP_URL}>
+          Começar com {TRIAL_DAYS} dias de tudo
+        </a>
+      ) : (
+        <a className={styles.cta} href={whatsappLink(message)} target='_blank' rel='noopener noreferrer' data-primary={isRecommended(plan)}>
+          Assinar o {title}
+        </a>
+      )}
     </article>
   )
 }

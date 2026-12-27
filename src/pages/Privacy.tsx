@@ -26,7 +26,8 @@ const sections: LegalSection[] = [
           <strong>Dados de uso:</strong> partidas, estatísticas, resultados e demais informações que você insere na Plataforma.
         </li>
         <li>
-          <strong>Dados técnicos:</strong> informações de acesso necessárias à autenticação, segurança e funcionamento do serviço.
+          <strong>Dados técnicos:</strong> informações de acesso necessárias à autenticação, segurança e funcionamento do serviço. Ao criar um grupo, guardamos um código derivado
+          do endereço de internet (IP), só para limitar abuso.
         </li>
       </ul>
     ),

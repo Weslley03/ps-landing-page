@@ -7,4 +7,5 @@ export const NAV_LINKS = [
 
 export const TRIAL_DAYS = 30
 
-export const TRIAL_MESSAGE = `Olá! Quero testar o player·statistics por ${TRIAL_DAYS} dias grátis no meu grupo.`
+/** O gestor cria o grupo sozinho no app e o teste já começa. */
+export const SIGNUP_URL = 'https://player-statistics.online/criar-grupo'

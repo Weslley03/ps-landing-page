@@ -63,9 +63,6 @@ const sections: LegalSection[] = [
         <p>Não vendemos dados pessoais. Compartilhamos informações apenas com operadores que viabilizam o serviço, sob obrigações de segurança e confidencialidade:</p>
         <ul>
           <li>
-            <strong>Twilio:</strong> envio de mensagens via WhatsApp;
-          </li>
-          <li>
             <strong>Amazon Web Services (AWS):</strong> armazenamento de imagens;
           </li>
           <li>
